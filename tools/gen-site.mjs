@@ -256,7 +256,7 @@ ${relatedTools(tool)}
 
   <footer class="tool-page-footer">
     <p><a href="/">All Patram PDF tools</a></p>
-    <p class="foot-note"><span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
+    <p class="foot-note">Patram PDF · <span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
 ${nav}
   </footer>
 </body>
@@ -342,7 +342,7 @@ function privacyPageHtml() {
 
   <footer class="tool-page-footer">
     <p><a href="/">All Patram PDF tools</a></p>
-    <p class="foot-note"><span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
+    <p class="foot-note">Patram PDF · <span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
 ${nav}
   </footer>
 </body>
@@ -473,7 +473,7 @@ function alternativePageHtml() {
 
   <footer class="tool-page-footer">
     <p><a href="/">All Patram PDF tools</a></p>
-    <p class="foot-note"><span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
+    <p class="foot-note">Patram PDF · <span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
 ${nav}
   </footer>
 </body>
