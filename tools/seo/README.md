@@ -33,7 +33,7 @@ Rendered-page extraction check (free endpoint, no key). Confirms main content/he
 ### 4) Keyword / question research (free, no API key)
 - `scripts/kwscraper/` — vendored from https://github.com/HamzaCutuna/seo-keyword-scraper (MIT). Uses Google Autocomplete.
 - `scripts/collect_keywords_fast.py` — collects autocomplete keywords + question-style (PAA-style) queries via question prefixes (`how to`, `can I`, `is it safe to`, ...).
-- `scripts/people-also-ask-ref/` — reference clone of https://github.com/sundios/people-also-ask (Selenium/Chrome). Kept for reference; not used in the automated run because it requires a real browser/driver (not portable/headless here).
+- People-also-ask reference: https://github.com/sundios/people-also-ask (Selenium/Chrome; not vendored here because it requires a real browser/driver).
 
 Re-generate the CSVs:
 ```sh
