@@ -94,7 +94,7 @@ const KEYWORDS = {
       { q: "How do I add an image to a PDF?", a: "Open Add image to PDF in Patram PDF, select your PDF, then place an image such as a logo, signature, or photo on the page. Save the updated PDF to your device." },
       { q: "Can I place an image anywhere on a page?", a: "Yes. You can drop a logo, signature, or photo anywhere on a page, then save the finished PDF." },
       { q: "Is it safe to add a signature image to a PDF here?", a: "Yes. The image and PDF are processed locally in your browser. Patram PDF does not upload your files to its servers." },
-      { q: "What image files can I use?", a: "You can add common image files such as JPG or PNG to your PDF, depending on what your browser can load." },
+      { q: "What image files can I use?", a: "You can place common image files such as JPG and PNG onto a PDF page in Patram PDF. The exact formats you can load depend on what your browser supports, so standard web image files work best. The image is added on your device and saved into the PDF you download." },
     ],
   },
   compress: {
@@ -123,7 +123,7 @@ const KEYWORDS = {
     h1: "Password protect PDF online, free and private",
     faqs: [
       { q: "How do I password protect a PDF?", a: "Open Protect PDF in Patram PDF, select your file, and set a password. The encrypted PDF is created on your device and you can download it immediately." },
-      { q: "How is the PDF protected?", a: "Patram PDF encrypts the PDF with a password using AES-256, applied on your device through the qpdf WebAssembly engine." },
+      { q: "How is the PDF protected?", a: "Patram PDF encrypts the PDF with the password you provide using AES-256 encryption. The protection is applied on your device through the qpdf WebAssembly engine, not on a remote server. Keep the password safe, because it is needed to open or remove the protection later." },
       { q: "Are my PDF and password uploaded?", a: "No. Encryption happens locally in your browser. Your file and password are not uploaded to Patram PDF's servers." },
       { q: "What if I forget the password?", a: "Keep the password somewhere safe. If you lose it, Patram PDF cannot recover it because the file is encrypted on your device and never sent to a server." },
     ],
@@ -143,7 +143,7 @@ const KEYWORDS = {
     h1: "Repair PDF online, free and private",
     faqs: [
       { q: "How do I repair a damaged PDF?", a: "Open Repair PDF in Patram PDF and select the damaged file. The tool attempts to rebuild the file structure on your device and lets you download the repaired copy." },
-      { q: "What does repairing a PDF do?", a: "It rebuilds a damaged file's structure, including cross-reference recovery, which can make some broken PDFs readable again." },
+      { q: "What does repairing a PDF do?", a: "Repair attempts to rebuild a damaged PDF's internal structure, including cross-reference recovery, so the file can be opened more reliably. It can help with some structural problems that prevent a PDF from loading correctly. It cannot recover content that is missing or severely corrupted in the original file." },
       { q: "Can every broken PDF be fixed?", a: "Not always. Repair can help with structural issues, but it cannot recover content that is missing or severely corrupted in the original file." },
       { q: "Are damaged PDFs uploaded for repair?", a: "No. Repair runs locally in your browser using WebAssembly. Your file is never uploaded to Patram PDF's servers." },
     ],
@@ -266,7 +266,7 @@ const KEYWORDS = {
     h1: "PDF to PowerPoint online, free and private",
     faqs: [
       { q: "How do I convert PDF to PowerPoint?", a: "Open PDF to PowerPoint in Patram PDF, choose your PDF, and select the mode you need. The tool creates a slide deck on your device." },
-      { q: "How are pages converted to slides?", a: "Each page becomes a slide, pixel-faithful, or you can extract editable text instead depending on the option you choose." },
+      { q: "How are pages converted to slides?", a: "Each PDF page becomes a slide in the output deck, using a pixel-faithful rendering so the layout stays close to the original page. If you need to edit the content, you can choose the option that extracts editable text instead. The conversion runs locally on your device and produces a downloadable PowerPoint file." },
       { q: "Are my PDFs uploaded during conversion?", a: "No. The conversion runs locally in your browser. Your PDF is never uploaded to Patram PDF's servers." },
       { q: "Is PDF to PowerPoint free?", a: "Yes. Patram PDF's PDF to PowerPoint tool is free to use with no account required." },
     ],
@@ -384,30 +384,53 @@ function toolPageHtml(tool) {
   const steps = howToSteps(tool).map((s) => `        <li>${s}</li>`).join("\n");
   const nav = footerNav(tool.slug);
 
-  const faqs = [
-    { q: `Is ${dispKw(meta.kw)} free?`, a: `Yes. ${kwCap} with Patram PDF is completely free.` },
-    { q: "Do my files get uploaded?", a: "No. Your files are processed on your device in your browser and are never uploaded." },
-    ...meta.faqs,
+  const toolFaqs = [...meta.faqs];
+  const defaultFaqs = [
+    { q: `Is ${dispKw(meta.kw)} free?`, a: `Yes. ${kwCap} with Patram PDF is completely free to use. No account, signup, or payment is required to use this tool.` },
+    { q: "Do my files get uploaded?", a: "No. Your files are processed on your device in your browser and are never uploaded to Patram PDF's servers. Your documents stay private on your own machine." },
   ];
-  // Dedupe by question (case-insensitive) in case a tool-specific FAQ repeats a default.
-  const seenQ = new Set();
-  const dedupedFaqs = faqs.filter((f) => {
-    const k = f.q.toLowerCase().trim();
-    if (seenQ.has(k)) return false;
-    seenQ.add(k);
-    return true;
-  });
-  // Keep the one-time download note for heavy tools if not already covered.
-  if (tool.heavy && ![...seenQ].some((q) => q.includes("one-time download") || q.includes("download the first time"))) {
-    dedupedFaqs.push({
+
+  const hasFreeEquivalent = toolFaqs.some((f) => /\bfree\b/i.test(f.q));
+  const hasUploadEquivalent = toolFaqs.some((f) =>
+    /\bupload(?:ed|s)?\b/i.test(f.q) ||
+    /\bprivate\b/i.test(f.q) ||
+    /\bsafe\b/i.test(f.q) ||
+    /\bfiles? (?:leave|sent|stored)\b/i.test(f.q)
+  );
+
+  // Keep the one-time download note for heavy tools if not already covered by a tool-specific FAQ.
+  if (tool.heavy && !toolFaqs.some((f) => /one-time download|download the first time/i.test(f.q))) {
+    toolFaqs.push({
       q: "Why is there a one-time download?",
       a: `This tool uses the ${tool.heavy.label} (about ${tool.heavy.mb} MB), which is downloaded once on first use. After that, it is cached on your device for faster, offline-friendly use.`,
     });
   }
-  // Cap at 6 FAQs per page (defaults + tool-specific), keeping the most relevant.
-  const finalFaqs = dedupedFaqs.slice(0, 6);
 
-  const faqSection = finalFaqs.map((f) => `      <h3>${esc(f.q)}</h3>\n      <p>${esc(f.a)}</p>`).join("\n");
+  // Add defaults only when no tool-specific equivalent exists and there is room.
+  // Never cut tool-specific FAQs.
+  const finalFaqs = [...toolFaqs];
+  for (const def of defaultFaqs) {
+    if (finalFaqs.length >= 6) break;
+    const isFree = /\bfree\b/i.test(def.q);
+    const isUpload = /\bupload/i.test(def.q);
+    if (isFree && hasFreeEquivalent) continue;
+    if (isUpload && hasUploadEquivalent) continue;
+    finalFaqs.push(def);
+  }
+
+  // Dedupe by normalized question (defensive), preserving order.
+  const seenQ = new Set();
+  const uniqueFaqs = finalFaqs.filter((f) => {
+    const k = f.q.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seenQ.has(k)) return false;
+    seenQ.add(k);
+    return true;
+  });
+  const cappedFaqs = uniqueFaqs.slice(0, 6);
+  // If dedupe/cap somehow produced fewer than 4 (shouldn't happen), that's a generator bug.
+  if (cappedFaqs.length < 4) throw new Error(`Too few FAQs for ${tool.id}: ${cappedFaqs.length}`);
+
+  const faqSection = cappedFaqs.map((f) => `      <h3>${esc(f.q)}</h3>\n      <p>${esc(f.a)}</p>`).join("\n");
 
   const webPageLd = {
     "@context": "https://schema.org",
@@ -450,7 +473,7 @@ function toolPageHtml(tool) {
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: finalFaqs.map((f) => ({
+    mainEntity: cappedFaqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
