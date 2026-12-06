@@ -3,8 +3,7 @@ import { I, CATICON } from "./icons.js";
 import { renderBoot, renderServices, isEngineReady, pushBoot, setRuntime } from "./bridge.js";
 import { renderToolHead } from "./workspace.js";
 import { CATS, TOOLLIST, TOOLMAP } from "./registry.js";
-import { getRoute, navigateToTool, navigateHome, navigatePatchnotes } from "./router.js";
-import { initNotes, openNotes, hideNotes } from "./notes.js";
+import { getRoute, navigateToTool, navigateHome } from "./router.js";
 
 import { registerAssemble } from "./tools/assemble.js";
 import { registerOptimize } from "./tools/optimize.js";
@@ -25,7 +24,7 @@ registerFromPdf(ENGINES);
 const stage = $("#stage");
 const gridEl = $("#grid"), pillsEl = $("#pills"), searchEl = $("#toolSearch"),
       emptyEl = $("#empty"), indexEl = $("#index"), workbenchEl = $("#workbench"),
-      backEl = $("#back"), notesBtn = $("#notesBtn");
+      backEl = $("#back");
 let activeId = null, activeCat = "All";
 
 function buildIndex() {
@@ -52,11 +51,6 @@ function buildIndex() {
   });
   searchEl.addEventListener("input", applyFilter);
   if (backEl) backEl.addEventListener("click", () => navigateHome());
-  if (notesBtn) notesBtn.addEventListener("click", () => {
-    const r = getRoute();
-    if (r.view === "patchnotes") navigateHome(); else navigatePatchnotes();
-  });
-  initNotes({ onBack: () => navigateHome() });
 }
 
 function applyFilter() {
@@ -73,7 +67,6 @@ function applyFilter() {
 function showHome() {
   activeId = null;
   if (workbenchEl) workbenchEl.hidden = true;
-  hideNotes();
   if (indexEl) indexEl.hidden = false;
 }
 
@@ -81,7 +74,6 @@ function showTool(id) {
   const tool = TOOLMAP.get(id);
   if (!tool) { showHome(); return; }
   activeId = id;
-  hideNotes();
   if (indexEl) indexEl.hidden = true;
   if (workbenchEl) workbenchEl.hidden = false;
   if (stage) {
@@ -94,17 +86,8 @@ function showTool(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function showPatchnotes() {
-  activeId = null;
-  if (indexEl) indexEl.hidden = true;
-  if (workbenchEl) workbenchEl.hidden = true;
-  openNotes({ fromRoute: true });
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
 function applyRoute() {
   const route = getRoute();
-  if (route.view === "patchnotes") { showPatchnotes(); return; }
   if (route.view === "tool") { showTool(route.id); return; }
   showHome();
 }

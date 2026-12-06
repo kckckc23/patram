@@ -112,7 +112,6 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; letter-sp
 .wordmark small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; margin-top: 1px; }
 :lang(sa), [lang="sa"] { font-family: "Noto Sans Devanagari", var(--sans); }
 
-.topnav { margin-left: auto; }
 
 /* runtime readout — a quiet status line, no chrome */
 .runtime {
@@ -466,68 +465,6 @@ main {
 .foot { margin-top: 28px; padding: 18px 4px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--ink-3); border-top: 1px solid var(--line); }
 .foot-note { flex: 1 1 260px; }
 
-/* ---- patch notes -------------------------------------------------------- */
-.topnav {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ink-2); background: var(--surface);
-  border: 1px solid var(--line-ctrl); border-radius: 999px; padding: 8px 14px;
-  transition: color .12s, border-color .12s;
-}
-.topnav:hover { color: var(--accent); border-color: var(--accent); }
-.topnav[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
-.topnav svg { width: 14px; height: 14px; }
-
-/* the timeline: a rail of releases, newest first */
-.timeline { position: relative; padding-left: 30px; }
-.timeline::before {
-  content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px;
-  background: linear-gradient(var(--line-2), var(--line)); border-radius: 2px;
-}
-.tl-release { position: relative; padding-bottom: 32px; }
-.tl-release:last-child { padding-bottom: 4px; }
-.tl-release::before {
-  content: ""; position: absolute; left: -30px; top: 7px; width: 16px; height: 16px;
-  border-radius: 50%; background: var(--surface);
-  border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--surface);
-}
-.tl-release:first-child::before { background: var(--accent); border-color: var(--accent); }
-.tl-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 4px; }
-.tl-version { font-family: var(--display); font-size: clamp(20px, 2.2vw, 25px); color: var(--ink); overflow-wrap: anywhere; }
-.tl-date { font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
-.rel-tag {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--gold-2); background: var(--haldi-wash);
-  border: 1px solid var(--line-ctrl); border-radius: 999px; padding: 2px 8px;
-}
-/* one pigment per kind of change; the heading keeps it off colour alone (1.4.1) */
-.tl-grp { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 7px; }
-.tl-grp[data-grp="Breaking"]    { color: var(--maroon); }
-.tl-grp[data-grp="Added"]       { color: var(--mehendi); }
-.tl-grp[data-grp="Fixed"]       { color: var(--neel); }
-.tl-grp[data-grp="Changed"]     { color: var(--flame); }
-.tl-grp[data-grp="Maintenance"] { color: var(--ink-2); }
-.tl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.tl-row { display: flex; align-items: flex-start; gap: 10px; }
-.tl-tag {
-  flex: none; min-width: 64px; text-align: center;
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase;
-  border-radius: 6px; padding: 3px 7px; margin-top: 1px;
-  color: var(--ink-2); background: var(--inset); border: 1px solid var(--line);
-}
-.tl-row[data-grp="Breaking"]    .tl-tag { color: var(--maroon);  background: var(--maroon-wash);  border-color: var(--maroon); }
-.tl-row[data-grp="Added"]       .tl-tag { color: var(--mehendi); background: var(--mehendi-wash); border-color: var(--mehendi); }
-.tl-row[data-grp="Fixed"]       .tl-tag { color: var(--neel);    background: #e3e9f3;            border-color: var(--neel); }
-/* --flame is 4.16:1 on this tint, just under AA — the chip uses a deeper ink */
-.tl-row[data-grp="Changed"]     .tl-tag { color: #925c0a;        background: var(--haldi-wash);   border-color: var(--flame); }
-.tl-text { font-size: 14px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
-@media (max-width: 520px) {
-  .timeline { padding-left: 22px; }
-  .tl-release::before { left: -22px; width: 13px; height: 13px; }
-  .tl-row { flex-direction: column; gap: 3px; }
-  .tl-tag { min-width: 0; align-self: flex-start; }
-}
-
 /* ---- responsive --------------------------------------------------------- */
 
 /* tablet & below: single centered column */
@@ -552,7 +489,6 @@ main {
   .tool-card .ico { width: 34px; height: 34px; }
   .tool-card .nm { font-size: 14px; }
   .tool-card .ds { font-size: 11.5px; }
-  .topnav { padding: 7px 12px; }
   .grid2 { gap: 18px; }
 }
 
