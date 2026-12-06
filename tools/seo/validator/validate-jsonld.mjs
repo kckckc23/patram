@@ -49,15 +49,20 @@ for (const file of toolPages) {
   const faq = blocks.find((b) => b['@type'] === 'FAQPage');
   if (faq) {
     assert(faq['@context'] === 'https://schema.org', `${file}: FAQPage @context wrong`);
-    assert(Array.isArray(faq.mainEntity) && faq.mainEntity.length >= 4, `${file}: FAQPage has < 4 questions (${faq.mainEntity?.length ?? 0})`);
+    const count = faq.mainEntity?.length ?? 0;
+    assert(Array.isArray(faq.mainEntity) && count >= 4 && count <= 6, `${file}: FAQPage must have 4-6 questions (${count})`);
+    const seenQs = new Set();
     for (const q of (faq.mainEntity || [])) {
       assert(q['@type'] === 'Question', `${file}: FAQ entry not Question`);
       assert(typeof q.name === 'string' && q.name.endsWith('?'), `${file}: question not ending with '?': ${q.name}`);
+      const normQ = q.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      assert(!seenQs.has(normQ), `${file}: duplicate question: ${q.name}`);
+      seenQs.add(normQ);
       assert(q.acceptedAnswer?.['@type'] === 'Answer', `${file}: missing Answer for ${q.name}`);
       const ans = q.acceptedAnswer?.text || '';
       assert(typeof ans === 'string' && ans.length > 20, `${file}: answer too short for ${q.name}`);
       const sentences = ans.split(/(?<=[.!?])\s+/).filter(Boolean);
-      assert(sentences.length >= 1 && sentences.length <= 4, `${file}: answer sentence count ${sentences.length} for ${q.name}`);
+      assert(sentences.length >= 2 && sentences.length <= 3, `${file}: answer must be 2-3 sentences (got ${sentences.length}) for ${q.name} :: ${ans}`);
       // honesty/privacy checks
       const low = ans.toLowerCase();
       assert(!low.includes('upload your files to our server'), `${file}: answer claims upload: ${q.name}`);
