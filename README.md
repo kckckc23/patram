@@ -1,6 +1,6 @@
-# Patram — पत्रम् · a private, on-device PDF studio
+# Patram PDF — पत्रम् · a private, on-device PDF studio
 
-> *Patram* (पत्रम्) is Sanskrit for "leaf, page" — the palm leaf that Indian scribes
+> *Patram* (पत्रम्) is Sanskrit for "leaf, page, document" — the palm leaf that Indian scribes
 > wrote on for centuries. Your documents stay just as private.
 
 Merge, split, delete, organize, compress, protect, repair, OCR and convert PDFs —
@@ -44,7 +44,7 @@ sw.js  ← service worker: shell network-first, engines cache-first → real off
   (xref recovery), Linearize (fast web view).
 - **In-browser JS tools**: PDF→Images (pdf.js) and OCR (tesseract.js, incl. Hindi) —
   OCR can also emit a **searchable PDF** (the scan with an invisible text layer).
-- **Installable**: a web-app manifest makes Patram installable (PWA); on iOS,
+- **Installable**: a web-app manifest makes Patram PDF installable (PWA); on iOS,
   installing to the Home Screen also protects the offline cache from Safari's
   7-day purge.
 - **Fonts** (`fonts/`): an OFL-licensed pack — Noto Sans + Noto Sans Devanagari for
@@ -101,7 +101,7 @@ list in sync with the libraries the runtime actually needs.
 
 `plan.md` is the living plan for near-pixel-perfect, fully on-device Office↔PDF
 conversion: the x2t.wasm fidelity engine, the sdkjs print pipeline, local-font capture
-(`queryLocalFonts`) for exact layout, and the optional Patram Bridge native helper.
+(`queryLocalFonts`) for exact layout, and the optional Patram PDF Bridge native helper.
 
 ## Limitations (honest)
 
@@ -129,7 +129,7 @@ conversion: the x2t.wasm fidelity engine, the sdkjs print pipeline, local-font c
 
 ## License
 
-Patram is free software under the **GNU AGPL-3.0** (see `LICENSE`). Bundled fonts are
+Patram PDF is free software under the **GNU AGPL-3.0** (see `LICENSE`). Bundled fonts are
 OFL/Apache (see `fonts/licenses/`), and runtime engines remain under their own
 licenses with sources linked in `NOTICE` — including the AGPL-licensed PyMuPDF, whose
 adoption is why the repo is AGPL.

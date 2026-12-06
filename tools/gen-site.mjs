@@ -109,7 +109,7 @@ const catById = (() => {
 
 function techNote(tool) {
   if (tool.heavy) {
-    return `The first time you use this tool, Patram downloads its ${tool.heavy.label} (about ${tool.heavy.mb} MB) from a CDN; after that, the engine is cached for offline use.`;
+    return `The first time you use this tool, Patram PDF downloads its ${tool.heavy.label} (about ${tool.heavy.mb} MB) from a CDN; after that, the engine is cached for offline use.`;
   }
   if (tool.badge === "IN-BROWSER") {
     return "This tool runs with in-browser engines loaded on demand; after the first load, required assets can be reused from cache for faster, offline-friendly use.";
@@ -124,15 +124,15 @@ function pageCopy(tool) {
   const heavySentence = tool.heavy
     ? ` Because this conversion uses the ${tool.heavy.label}, expect a one-time engine download of about ${tool.heavy.mb} MB on first use before processing begins.`
     : "";
-  const privacy = `Everything happens locally in your browser: your files are processed on-device via WebAssembly and are never uploaded to Patram’s servers. No account or signup is required, and your documents stay private on your own machine.${heavySentence}`;
-  const p1 = `${tool.desc} Patram’s ${tool.name} tool helps you handle this task directly in your browser without sending documents anywhere else. It is designed for quick, private document work where you keep full control over your files from start to finish.`;
+  const privacy = `Everything happens locally in your browser: your files are processed on-device via WebAssembly and are never uploaded to Patram PDF’s servers. No account or signup is required, and your documents stay private on your own machine.${heavySentence}`;
+  const p1 = `${tool.desc} Patram PDF’s ${tool.name} tool helps you handle this task directly in your browser without sending documents anywhere else. It is designed for quick, private document work where you keep full control over your files from start to finish.`;
   const p2 = `${privacy} ${techNote(tool)} Open the tool when you are ready, choose your files or input, review the options, and save the finished result back to your device.`;
   return { p1, p2 };
 }
 
 function howToSteps(tool) {
   return [
-    `Open <a href="/#/${tool.id}">${esc(tool.name)}</a> in Patram and add the file or content you want to work with.`,
+    `Open <a href="/#/${tool.id}">${esc(tool.name)}</a> in Patram PDF and add the file or content you want to work with.`,
     `Adjust the available options for ${esc(tool.name.toLowerCase())}, then start processing on your device.`,
     `Review the result and download the finished output — your files never leave this device.`,
   ];
@@ -147,7 +147,7 @@ function footerNav(currentSlug) {
   items.push(`<a${privacyCls} href="/privacy">Privacy</a>`);
   const altCls = currentSlug === "ilovepdf-alternative" ? ' class="current"' : "";
   items.push(`<a${altCls} href="/ilovepdf-alternative">iLovePDF alternative</a>`);
-  return `<nav class="tool-nav" aria-label="All PDF tools">\n      ${items.join("\n      ")}\n    </nav>`;
+  return `<nav class="tool-nav" aria-label="All Patram PDF tools">\n      ${items.join("\n      ")}\n    </nav>`;
 }
 
 function relatedTools(tool) {
@@ -163,16 +163,16 @@ function toolPageHtml(tool) {
   const meta = KEYWORDS[tool.id];
   if (!meta) throw new Error(`No KEYWORDS entry for tool id "${tool.id}"`);
   const kwCap = capKw(meta.kw);
-  const title = `${kwCap} Online Free - No Upload | Patram`;
+  const title = `${kwCap} Online Free - No Upload | Patram PDF`;
   const metaDesc = `${kwCap}: ${tool.desc} Free, no upload, runs on your device.`;
   const canonical = `${BASE}/${tool.slug}`;
   const { p2 } = pageCopy(tool);
-  const p1 = `${tool.desc} Use Patram to ${meta.kw} online for free in your browser — no upload and no account — so you can handle this task privately on your own device.`;
+  const p1 = `${tool.desc} Use Patram PDF to ${meta.kw} online for free in your browser — no upload and no account — so you can handle this task privately on your own device.`;
   const steps = howToSteps(tool).map((s) => `        <li>${s}</li>`).join("\n");
   const nav = footerNav(tool.slug);
 
   const faqs = [
-    { q: `Is ${dispKw(meta.kw)} free?`, a: `Yes. ${kwCap} with Patram is completely free.` },
+    { q: `Is ${dispKw(meta.kw)} free?`, a: `Yes. ${kwCap} with Patram PDF is completely free.` },
     { q: "Do my files get uploaded?", a: "No. Your files are processed on your device in your browser and are never uploaded." },
     ...meta.faqs,
   ];
@@ -193,7 +193,7 @@ function toolPageHtml(tool) {
     url: canonical,
     isPartOf: {
       "@type": "WebApplication",
-      name: "Patram",
+      name: "Patram PDF",
       url: `${BASE}/`,
     },
   };
@@ -216,14 +216,14 @@ function toolPageHtml(tool) {
   <meta name="description" content="${esc(metaDesc)}" />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Patram" />
+  <meta property="og:site_name" content="Patram PDF" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(metaDesc)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${BASE}/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Patram — free PDF tools that run in your browser. No upload, ever." />
+  <meta property="og:image:alt" content="Patram PDF — free PDF tools that run in your browser. No upload, ever." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(metaDesc)}" />
@@ -255,7 +255,8 @@ ${relatedTools(tool)}
   </main>
 
   <footer class="tool-page-footer">
-    <p><a href="/">All Patram tools</a></p>
+    <p><a href="/">All Patram PDF tools</a></p>
+    <p class="foot-note">Patram PDF · <span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
 ${nav}
   </footer>
 </body>
@@ -264,8 +265,8 @@ ${nav}
 }
 
 function privacyPageHtml() {
-  const title = "Privacy - what Patram does with your files | Patram";
-  const metaDesc = "What Patram does with your files: on-device WebAssembly processing, when network access is needed, and how you can verify privacy claims yourself.";
+  const title = "Privacy - what Patram PDF does with your files | Patram PDF";
+  const metaDesc = "What Patram PDF does with your files: on-device WebAssembly processing, when network access is needed, and how you can verify privacy claims yourself.";
   const canonical = `${BASE}/privacy`;
   const nav = footerNav("privacy");
   const jsonLd = {
@@ -276,7 +277,7 @@ function privacyPageHtml() {
     url: canonical,
     isPartOf: {
       "@type": "WebApplication",
-      name: "Patram",
+      name: "Patram PDF",
       url: `${BASE}/`,
     },
   };
@@ -290,14 +291,14 @@ function privacyPageHtml() {
   <meta name="description" content="${esc(metaDesc)}" />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Patram" />
+  <meta property="og:site_name" content="Patram PDF" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(metaDesc)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${BASE}/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Patram — free PDF tools that run in your browser. No upload, ever." />
+  <meta property="og:image:alt" content="Patram PDF — free PDF tools that run in your browser. No upload, ever." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(metaDesc)}" />
@@ -340,7 +341,8 @@ function privacyPageHtml() {
   </main>
 
   <footer class="tool-page-footer">
-    <p><a href="/">All Patram tools</a></p>
+    <p><a href="/">All Patram PDF tools</a></p>
+    <p class="foot-note">Patram PDF · <span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
 ${nav}
   </footer>
 </body>
@@ -349,8 +351,8 @@ ${nav}
 }
 
 function alternativePageHtml() {
-  const title = "iLovePDF Alternative: Free PDF Tools, No Upload | Patram";
-  const metaDesc = "Patram is a free iLovePDF alternative where files never leave your device - merge, split, compress, convert and OCR in your browser. No account, no upload.";
+  const title = "iLovePDF Alternative: Free PDF Tools, No Upload | Patram PDF";
+  const metaDesc = "Patram PDF is a free iLovePDF alternative where files never leave your device - merge, split, compress, convert and OCR in your browser. No account, no upload.";
   const canonical = `${BASE}/ilovepdf-alternative`;
   const nav = footerNav("ilovepdf-alternative");
   const jsonLd = {
@@ -361,7 +363,7 @@ function alternativePageHtml() {
     url: canonical,
     isPartOf: {
       "@type": "WebApplication",
-      name: "Patram",
+      name: "Patram PDF",
       url: `${BASE}/`,
     },
   };
@@ -384,14 +386,14 @@ function alternativePageHtml() {
   <meta name="description" content="${esc(metaDesc)}" />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Patram" />
+  <meta property="og:site_name" content="Patram PDF" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(metaDesc)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${BASE}/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Patram — free PDF tools that run in your browser. No upload, ever." />
+  <meta property="og:image:alt" content="Patram PDF — free PDF tools that run in your browser. No upload, ever." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(metaDesc)}" />
@@ -406,7 +408,7 @@ function alternativePageHtml() {
   <main class="tool-page" id="main">
     <p><a href="/">← Back to all tools</a></p>
     <h1>A free iLovePDF alternative that never uploads your files</h1>
-    <p>Patram offers the same kinds of everyday PDF tools — merge, split, compress, convert and OCR — with one key difference: where your files go. With Patram, documents are processed on your device in your browser instead of being sent to a server for processing.</p>
+    <p>Patram PDF offers the same kinds of everyday PDF tools — merge, split, compress, convert and OCR — with one key difference: where your files go. With Patram PDF, documents are processed on your device in your browser instead of being sent to a server for processing.</p>
 
     <h2>Comparison</h2>
     <table>
@@ -414,7 +416,7 @@ function alternativePageHtml() {
         <tr>
           <th scope="col">Feature</th>
           <th scope="col">iLovePDF</th>
-          <th scope="col">Patram</th>
+          <th scope="col">Patram PDF</th>
         </tr>
       </thead>
       <tbody>
@@ -451,7 +453,7 @@ function alternativePageHtml() {
       </tbody>
     </table>
 
-    <h2>When Patram is a better fit</h2>
+    <h2>When Patram PDF is a better fit</h2>
     <ul>
       <li><strong>Sensitive documents:</strong> useful for contracts, IDs, financial records, or anything you prefer to keep on your own device.</li>
       <li><strong>Slow or metered connections:</strong> once the app and required engines are cached, you can work without sending files over the network.</li>
@@ -464,13 +466,14 @@ function alternativePageHtml() {
       <li>You want an integrated e-signing workflow.</li>
     </ul>
 
-    <h2>Try Patram</h2>
-    <p>Open the <a href="/">Patram home page</a> to browse all tools, or jump straight to common tasks like ${toolLinks}.</p>
+    <h2>Try Patram PDF</h2>
+    <p>Open the <a href="/">Patram PDF home page</a> to browse all tools, or jump straight to common tasks like ${toolLinks}.</p>
     <p><a class="open-tool" href="/">Open all tools</a></p>
   </main>
 
   <footer class="tool-page-footer">
-    <p><a href="/">All Patram tools</a></p>
+    <p><a href="/">All Patram PDF tools</a></p>
+    <p class="foot-note">Patram PDF · <span lang="sa">Patram (पत्र):</span> Sanskrit for leaf, page, document.</p>
 ${nav}
   </footer>
 </body>

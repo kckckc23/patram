@@ -1,5 +1,5 @@
 /*
- * Patram service worker — makes "works offline once loaded" a real promise.
+ * Patram PDF service worker — makes "works offline once loaded" a real promise.
  *
  * Shell files (same-origin): network-first, cache fallback — updates land on
  * the next visit, offline still works. Engine assets (versioned CDN URLs and
