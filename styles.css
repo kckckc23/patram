@@ -1,4 +1,12 @@
-/* Patram - contemporary editorial utility. Type: Source Serif 4 (display), Inter (UI), JetBrains Mono (data). One deep-green accent. */
+/* Patram PDF - contemporary editorial utility. Type: Source Serif 4 (display), Inter (UI), JetBrains Mono (data). One deep-green accent. */
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("./fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
 :root {
   /* neutral ground + inks */
   --paper: #f7f6f2;
@@ -102,6 +110,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; letter-sp
 .wordmark b { font-family: var(--display); font-weight: 400; font-size: 25px; letter-spacing: .01em; color: var(--ink); }
 .wordmark .tld { color: var(--accent); font-size: 18px; }
 .wordmark small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; margin-top: 1px; }
+:lang(sa), [lang="sa"] { font-family: "Noto Sans Devanagari", var(--sans); }
 
 .topnav { margin-left: auto; }
 
@@ -455,6 +464,7 @@ main {
 
 /* footer */
 .foot { margin-top: 28px; padding: 18px 4px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--ink-3); border-top: 1px solid var(--line); }
+.foot-note { flex: 1 1 260px; }
 
 /* ---- patch notes -------------------------------------------------------- */
 .topnav {
@@ -595,6 +605,7 @@ main {
   text-decoration: none;
 }
 .open-tool:hover { background: var(--accent-press); color: #fff; text-decoration: none; }
+.tool-page-footer .foot-note { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
 .tool-page-footer {
   max-width: 44rem;
   margin: 0 auto;
