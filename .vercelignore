@@ -2,3 +2,6 @@
 test/
 samples/
 poc/
+
+# SEO research/tooling — not part of the shipped site.
+tools/seo/
