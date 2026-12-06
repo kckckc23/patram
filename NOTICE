@@ -1,4 +1,4 @@
-Patram — पत्रम् · a private, on-device document studio
+Patram PDF — पत्रम् · a private, on-device document studio
 Copyright (C) 2026 Patram contributors
 
 This program is free software: you can redistribute it and/or modify it under
@@ -6,7 +6,7 @@ the terms of the GNU Affero General Public License as published by the Free
 Software Foundation, either version 3 of the License, or (at your option) any
 later version. See the LICENSE file for the full text.
 
-Patram runs entirely on the user's device. It loads the following third-party
+Patram PDF runs entirely on the user's device. It loads the following third-party
 components at runtime (from a CDN or bundled in this repository). Each remains
 under its own license; source locations are given for copyleft compliance.
 
@@ -58,6 +58,6 @@ notices are preserved in fonts/licenses/.
 Trademarks
 ----------
 Microsoft, Word, Excel, PowerPoint, Calibri, Cambria and Aptos are trademarks
-of Microsoft Corporation. Patram is not affiliated with or endorsed by
+of Microsoft Corporation. Patram PDF is not affiliated with or endorsed by
 Microsoft. Font substitution references are statements of metric
 compatibility, not identity.
